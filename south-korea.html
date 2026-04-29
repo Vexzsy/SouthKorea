@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South Korea — 대한민국</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C60C30;
+    --navy: #003478;
+    --ivory: #F8F4EE;
+    --dark: #1A1410;
+    --gold: #C9A84C;
+    --light-gray: #EDE8DF;
+    --text: #2C2416;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ivory);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(198,12,48,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 20% 70%, rgba(0,52,120,0.22) 0%, transparent 60%),
+      linear-gradient(160deg, #0D0A07 0%, #1A1008 50%, #0A0D1A 100%);
+  }
+
+  /* Taegeuk decorative circle */
+  .taegeuk {
+    position: absolute;
+    right: -80px; top: 50%;
+    transform: translateY(-50%);
+    width: 560px; height: 560px;
+    opacity: 0.07;
+    animation: slowSpin 60s linear infinite;
+  }
+  .taegeuk svg { width: 100%; height: 100%; }
+
+  @keyframes slowSpin {
+    to { transform: translateY(-50%) rotate(360deg); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-ko {
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 300;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--gold);
+    letter-spacing: 0.4em;
+    margin-bottom: 16px;
+    opacity: 0.9;
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    line-height: 0.9;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--red);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+    animation: fadeUp 1.2s ease both;
+  }
+  .stat:nth-child(2) { animation-delay: 0.1s; }
+  .stat:nth-child(3) { animation-delay: 0.2s; }
+  .stat:nth-child(4) { animation-delay: 0.3s; }
+
+  .stat-num {
+    display: block;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: #fff;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.3);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    margin: 8px auto 0;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(248,244,238,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.1rem;
+    color: var(--red);
+    font-weight: 700;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text);
+    font-weight: 500;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--red); }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 40px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--red);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 40px;
+    color: var(--dark);
+  }
+  .section-title em { font-style: italic; color: var(--navy); }
+
+  /* ── OVERVIEW ── */
+  #overview { background: var(--ivory); }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .overview-body {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #4A3F30;
+  }
+  .overview-body p + p { margin-top: 1.2em; }
+
+  .flag-box {
+    position: relative;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    aspect-ratio: 3/2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* SVG Korean flag */
+  .flag-svg { width: 90%; }
+
+  /* ── FACTS STRIP ── */
+  .facts-strip {
+    background: var(--dark);
+    color: #fff;
+    padding: 60px 40px;
+  }
+  .facts-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+  }
+  .fact-item {
+    border-left: 2px solid var(--red);
+    padding-left: 20px;
+  }
+  .fact-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .fact-key {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+
+  /* ── CULTURE ── */
+  #culture { background: var(--light-gray); }
+  .culture-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .culture-card {
+    background: #fff;
+    border-radius: 2px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+  .culture-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.12);
+  }
+  .card-header {
+    height: 6px;
+    background: var(--red);
+  }
+  .card-header.blue { background: var(--navy); }
+  .card-header.gold { background: var(--gold); }
+
+  .card-body { padding: 28px; }
+  .card-icon { font-size: 2rem; margin-bottom: 12px; }
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--dark);
+  }
+  .card-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #5A5040;
+  }
+
+  /* ── HISTORY ── */
+  #history { background: var(--ivory); }
+  .timeline {
+    position: relative;
+    margin-top: 60px;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--red), var(--navy));
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -37px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--ivory);
+    box-shadow: 0 0 0 2px var(--red);
+  }
+  .tl-year {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--dark);
+  }
+  .tl-body {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #5A5040;
+  }
+
+  /* ── ECONOMY ── */
+  #economy { background: var(--dark); color: #fff; }
+  #economy .section-title { color: #fff; }
+  #economy .section-title em { color: var(--gold); }
+  .economy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .economy-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+  }
+  .economy-body p + p { margin-top: 1em; }
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .brand-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 14px 12px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .brand-pill:hover {
+    background: rgba(198,12,48,0.2);
+    border-color: var(--red);
+  }
+  .brand-pill span {
+    display: block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.35);
+    margin-top: 2px;
+  }
+
+  /* ── TOURISM ── */
+  #tourism { background: var(--light-gray); }
+  .destinations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .dest-card {
+    background: var(--dark);
+    color: #fff;
+    padding: 32px 28px;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: transform 0.3s;
+  }
+  .dest-card:hover { transform: scale(1.02); }
+  .dest-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
+    z-index: 1;
+  }
+  .dest-emoji {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 2.5rem;
+    opacity: 0.4;
+    z-index: 2;
+  }
+  .dest-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    position: relative; z-index: 2;
+    margin-bottom: 6px;
+  }
+  .dest-desc {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+    position: relative; z-index: 2;
+    line-height: 1.5;
+  }
+  .dest-card.card-red   { background: linear-gradient(135deg, #8B0020, var(--dark)); }
+  .dest-card.card-blue  { background: linear-gradient(135deg, #001A50, var(--dark)); }
+  .dest-card.card-teal  { background: linear-gradient(135deg, #003030, var(--dark)); }
+  .dest-card.card-green { background: linear-gradient(135deg, #1A3020, var(--dark)); }
+  .dest-card.card-amber { background: linear-gradient(135deg, #5A3800, var(--dark)); }
+  .dest-card.card-plum  { background: linear-gradient(135deg, #3A1050, var(--dark)); }
+
+  /* ── FOOD ── */
+  #food { background: var(--ivory); }
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .food-item {
+    text-align: center;
+    padding: 28px 20px;
+    background: #fff;
+    border-radius: 2px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .food-item:hover { border-color: var(--red); transform: translateY(-4px); }
+  .food-emoji { font-size: 2.5rem; display: block; margin-bottom: 12px; }
+  .food-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+  .food-ko {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 0.75rem;
+    color: var(--red);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+  .food-desc { font-size: 0.82rem; color: #5A5040; line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    padding: 40px;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+  }
+  footer strong { color: var(--red); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .overview-grid, .economy-grid { grid-template-columns: 1fr; }
+    .facts-strip { padding: 50px 24px; }
+    .taegeuk { width: 300px; height: 300px; right: -60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="taegeuk">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="95" fill="none" stroke="white" stroke-width="1"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="white" stroke-width="0.5"/>
+      <!-- Taegeuk yin-yang simplified -->
+      <path d="M100 20 A80 80 0 0 1 100 180 A40 40 0 0 1 100 100 A40 40 0 0 0 100 20Z" fill="white" opacity="0.6"/>
+      <path d="M100 20 A80 80 0 0 0 100 180 A40 40 0 0 0 100 100 A40 40 0 0 1 100 20Z" fill="white" opacity="0.3"/>
+      <!-- Trigrams simplified as lines -->
+      <g stroke="white" stroke-width="2" opacity="0.8">
+        <line x1="20" y1="70" x2="45" y2="70"/><line x1="50" y1="70" x2="75" y2="70"/>
+        <line x1="20" y1="78" x2="75" y2="78"/>
+        <line x1="20" y1="86" x2="75" y2="86"/>
+        <line x1="125" y1="70" x2="180" y2="70"/>
+        <line x1="125" y1="78" x2="152" y2="78"/><line x1="157" y1="78" x2="180" y2="78"/>
+        <line x1="125" y1="86" x2="152" y2="86"/><line x1="157" y1="86" x2="180" y2="86"/>
+        <line x1="20" y1="120" x2="47" y2="120"/><line x1="52" y1="120" x2="75" y2="120"/>
+        <line x1="20" y1="128" x2="47" y2="128"/><line x1="52" y1="128" x2="75" y2="128"/>
+        <line x1="20" y1="136" x2="75" y2="136"/>
+        <line x1="125" y1="120" x2="180" y2="120"/>
+        <line x1="125" y1="128" x2="180" y2="128"/>
+        <line x1="125" y1="136" x2="180" y2="136"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-ko">대한민국</div>
+    <h1 class="hero-title">South<br><em>Korea</em></h1>
+    <p class="hero-subtitle">Land of the Morning Calm</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">51.7M</span><span class="stat-label">Population</span></div>
+      <div class="stat"><span class="stat-num">100,363</span><span class="stat-label">km² Area</span></div>
+      <div class="stat"><span class="stat-num">Seoul</span><span class="stat-label">Capital</span></div>
+      <div class="stat"><span class="stat-num">13th</span><span class="stat-label">Largest Economy</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">대한민국</div>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#culture">Culture</a></li>
+    <li><a href="#economy">Economy</a></li>
+    <li><a href="#tourism">Tourism</a></li>
+    <li><a href="#food">Food</a></li>
+  </ul>
+</nav>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <div class="overview-grid">
+      <div>
+        <div class="section-label">Introduction</div>
+        <h2 class="section-title">A Nation of<br><em>Remarkable</em> Contrasts</h2>
+        <div class="overview-body">
+          <p>South Korea — officially the Republic of Korea — occupies the southern half of the Korean Peninsula in East Asia. Bordered by North Korea to the north, the Yellow Sea to the west, and the Sea of Japan (East Sea) to the east, it is one of the world's most densely populated and technologically advanced nations.</p>
+          <p>Despite covering an area roughly the size of Indiana, South Korea has transformed itself from one of the world's poorest countries after the Korean War into a global powerhouse of technology, culture, and industry — a journey often called the "Miracle on the Han River."</p>
+          <p>Today it stands as a vibrant democracy with a GDP exceeding $1.7 trillion, a world-class education system, and a cultural soft power — from K-pop to cinema — that resonates across the globe.</p>
+        </div>
+      </div>
+      <div class="flag-box">
+        <!-- SVG South Korean Flag (Taegukgi) -->
+        <svg class="flag-svg" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+          <rect width="900" height="600" fill="white"/>
+          <!-- Taegeuk (yin-yang) -->
+          <circle cx="450" cy="300" r="120" fill="#CD2E3A"/>
+          <path d="M450 180 A120 120 0 0 1 450 420 A60 60 0 0 1 450 300 A60 60 0 0 0 450 180Z" fill="#0047A0"/>
+          <circle cx="450" cy="240" r="60" fill="#CD2E3A"/>
+          <circle cx="450" cy="360" r="60" fill="#0047A0"/>
+          <!-- Trigrams: geon (top-left) -->
+          <g fill="#1A1410">
+            <rect x="188" y="132" width="84" height="14" rx="2"/>
+            <rect x="188" y="156" width="84" height="14" rx="2"/>
+            <rect x="188" y="180" width="84" height="14" rx="2"/>
+            <!-- gon (top-right) -->
+            <rect x="628" y="132" width="36" height="14" rx="2"/>
+            <rect x="672" y="132" width="36" height="14" rx="2"/>
+            <rect x="628" y="156" width="36" height="14" rx="2"/>
+            <rect x="672" y="156" width="36" height="14" rx="2"/>
+            <rect x="628" y="180" width="36" height="14" rx="2"/>
+            <rect x="672" y="180" width="36" height="14" rx="2"/>
+            <!-- gam (bottom-left) -->
+            <rect x="188" y="406" width="36" height="14" rx="2"/>
+            <rect x="232" y="406" width="36" height="14" rx="2"/>
+            <rect x="188" y="430" width="84" height="14" rx="2"/>
+            <rect x="188" y="454" width="36" height="14" rx="2"/>
+            <rect x="232" y="454" width="36" height="14" rx="2"/>
+            <!-- li (bottom-right) -->
+            <rect x="628" y="406" width="84" height="14" rx="2"/>
+            <rect x="628" y="430" width="36" height="14" rx="2"/>
+            <rect x="672" y="430" width="36" height="14" rx="2"/>
+            <rect x="628" y="454" width="84" height="14" rx="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS STRIP -->
+<div class="facts-strip">
+  <div class="facts-grid">
+    <div class="fact-item">
+      <div class="fact-value">Korean</div>
+      <div class="fact-key">Official Language</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-value">Won (₩)</div>
+      <div class="fact-key">Currency</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-value">Republic</div>
+      <div class="fact-key">Government Type</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-value">Hangeul</div>
+      <div class="fact-key">Writing System</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-value">Oct 3</div>
+      <div class="fact-key">National Foundation Day</div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<section id="history">
+  <div class="container">
+    <div class="section-label">Through the Ages</div>
+    <h2 class="section-title">5,000 Years of<br><em>History</em></h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-year">2333 BCE</div>
+        <div class="tl-title">Gojoseon — The First Kingdom</div>
+        <div class="tl-body">According to legend, Dangun founded the first Korean kingdom of Gojoseon. This date is commemorated as National Foundation Day, and Korean culture traces its roots to this ancient civilization on the peninsula.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">57 BCE – 668 CE</div>
+        <div class="tl-title">Three Kingdoms Period</div>
+        <div class="tl-body">Goguryeo, Baekje, and Silla competed for dominance of the peninsula. This era saw the flourishing of Korean art, Buddhism, and governance, and culminated in Silla's unification of the peninsula with Tang Dynasty China's help.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">918–1392</div>
+        <div class="tl-title">Goryeo Dynasty</div>
+        <div class="tl-body">The Goryeo dynasty gave Korea its English name. It was a period of great cultural achievement — the world's first metal movable type was invented here, along with exquisite celadon pottery and the Tripitaka Koreana, a massive collection of Buddhist texts.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">1392–1897</div>
+        <div class="tl-title">Joseon Dynasty</div>
+        <div class="tl-body">The longest-lasting Korean dynasty was defined by Neo-Confucian philosophy, sophisticated bureaucracy, and the invention of Hangeul script by King Sejong the Great in 1443. Joseon's cultural and administrative legacy continues to shape modern Korea.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">1910–1945</div>
+        <div class="tl-title">Japanese Colonial Period</div>
+        <div class="tl-body">Japan annexed Korea in 1910, beginning a 35-year colonial occupation that suppressed Korean culture and language. The period sparked a strong independence movement and left deep scars in national memory that influence Korean identity to this day.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">1950–1953</div>
+        <div class="tl-title">The Korean War</div>
+        <div class="tl-body">The peninsula was divided along the 38th parallel after WWII. When North Korea invaded in 1950, the US-led UN forces and later China intervened in a devastating conflict. The war ended in an armistice — not a peace treaty — leaving Korea technically still divided.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">1960s–1990s</div>
+        <div class="tl-title">The Miracle on the Han River</div>
+        <div class="tl-body">Under Park Chung-hee's development-focused rule and through decades of hard work, South Korea transformed from extreme poverty to a major industrial economy. The 1988 Seoul Olympics symbolized its arrival as a modern nation on the world stage.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">1987–Present</div>
+        <div class="tl-title">Democracy & Global Influence</div>
+        <div class="tl-body">Mass protests led to democratic reforms in 1987. Today South Korea is a vibrant democracy, global tech leader, and cultural powerhouse — home to semiconductor giants, K-pop, world-class cinema, and an estimated 30 million Koreans living abroad.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section id="culture">
+  <div class="container">
+    <div class="section-label">Society & Arts</div>
+    <h2 class="section-title">A <em>Living</em> Culture</h2>
+    <div class="culture-cards">
+      <div class="culture-card">
+        <div class="card-header"></div>
+        <div class="card-body">
+          <div class="card-icon">🎵</div>
+          <div class="card-title">K-Pop & Korean Wave</div>
+          <div class="card-text">Hallyu — the Korean Wave — has swept the world. BTS, BLACKPINK, and countless others have brought Korean pop music to billions. Korean drama, film (Parasite won Best Picture at the Oscars), and beauty standards are equally influential globally.</div>
+        </div>
+      </div>
+      <div class="culture-card">
+        <div class="card-header blue"></div>
+        <div class="card-body">
+          <div class="card-icon">🎎</div>
+          <div class="card-title">Confucian Values</div>
+          <div class="card-text">Korean society is deeply shaped by Confucian traditions: respect for elders, emphasis on education, group harmony, and filial piety. These values manifest in daily life — from the formal age-based speech levels in Korean to the deep respect shown to teachers and parents.</div>
+        </div>
+      </div>
+      <div class="culture-card">
+        <div class="card-header gold"></div>
+        <div class="card-body">
+          <div class="card-icon">🏛️</div>
+          <div class="card-title">Traditional Arts</div>
+          <div class="card-text">Korea has a rich artistic heritage including pansori (dramatic storytelling song), hanji (traditional paper), hanbok (colorful traditional clothing), celadon pottery, and the magnificent architecture of palaces like Gyeongbokgung in Seoul.</div>
+        </div>
+      </div>
+      <div class="culture-card">
+        <div class="card-header"></div>
+        <div class="card-body">
+          <div class="card-icon">🎮</div>
+          <div class="card-title">Gaming & Esports</div>
+          <div class="card-text">South Korea is the global heartland of competitive gaming. StarCraft players became national celebrities in the late 1990s. Today Korea dominates League of Legends and other esports, with dedicated arenas, professional leagues, and a massive gaming culture.</div>
+        </div>
+      </div>
+      <div class="culture-card">
+        <div class="card-header blue"></div>
+        <div class="card-body">
+          <div class="card-icon">🥋</div>
+          <div class="card-title">Martial Arts & Sport</div>
+          <div class="card-text">Taekwondo — Korea's native martial art — is now an Olympic sport practiced by millions worldwide. Baseball (야구) is enormously popular domestically, along with ssireum (traditional wrestling), archery, and a highly competitive professional football league.</div>
+        </div>
+      </div>
+      <div class="culture-card">
+        <div class="card-header gold"></div>
+        <div class="card-body">
+          <div class="card-icon">📚</div>
+          <div class="card-title">Education & Hangeul</div>
+          <div class="card-text">Korea has one of the world's highest literacy rates. The Hangeul alphabet, created in 1443 by King Sejong, is celebrated as a scientific masterpiece of linguistic design. South Korea also has some of the world's most competitive university entrance systems.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECONOMY -->
+<section id="economy">
+  <div class="container">
+    <div class="economy-grid">
+      <div>
+        <div class="section-label" style="color:var(--gold)">Commerce & Industry</div>
+        <h2 class="section-title">A <em>Powerhouse</em> Economy</h2>
+        <div class="economy-body">
+          <p>South Korea's economy is the 13th largest in the world by nominal GDP, driven by exports of semiconductors, automobiles, ships, electronics, and petrochemicals. The country transformed from extreme poverty in 1960 to a high-income OECD economy within a single generation.</p>
+          <p>The economy is dominated by large family-owned conglomerates called <em>chaebol</em> — Samsung, Hyundai, LG, SK, and Lotte among them — which play a central role in both domestic and international trade.</p>
+          <p>South Korea is the world's leading producer of DRAM chips and OLED displays, and its shipbuilding industry regularly tops global rankings. The government continues to invest heavily in AI, biotechnology, and renewable energy as the next frontiers.</p>
+        </div>
+      </div>
+      <div>
+        <div style="margin-bottom:16px; color:rgba(255,255,255,0.4); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.15em;">Major Korean Brands</div>
+        <div class="brands-grid">
+          <div class="brand-pill">Samsung<span>Electronics</span></div>
+          <div class="brand-pill">Hyundai<span>Automotive</span></div>
+          <div class="brand-pill">LG<span>Electronics</span></div>
+          <div class="brand-pill">Kia<span>Automotive</span></div>
+          <div class="brand-pill">SK Hynix<span>Semiconductors</span></div>
+          <div class="brand-pill">Lotte<span>Conglomerate</span></div>
+          <div class="brand-pill">Kakao<span>Technology</span></div>
+          <div class="brand-pill">Naver<span>Internet</span></div>
+          <div class="brand-pill">Hanwha<span>Energy</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOURISM -->
+<section id="tourism">
+  <div class="container">
+    <div class="section-label">Places to Visit</div>
+    <h2 class="section-title">Destinations Worth<br><em>Discovering</em></h2>
+    <div class="destinations">
+      <div class="dest-card card-red">
+        <div class="dest-emoji">🏯</div>
+        <div class="dest-name">Seoul</div>
+        <div class="dest-desc">The dynamic capital blends ancient palaces, neon-lit streets, world-class food, and cutting-edge technology in an electric, always-on city of 10 million.</div>
+      </div>
+      <div class="dest-card card-teal">
+        <div class="dest-emoji">🍊</div>
+        <div class="dest-name">Jeju Island</div>
+        <div class="dest-desc">A volcanic UNESCO island of dramatic basalt cliffs, lava tubes, citrus groves, and the iconic Hallasan volcano — Korea's most beloved holiday destination.</div>
+      </div>
+      <div class="dest-card card-blue">
+        <div class="dest-emoji">🏺</div>
+        <div class="dest-name">Gyeongju</div>
+        <div class="dest-desc">The ancient capital of the Silla Kingdom is an open-air museum of royal tombs, Buddhist temples, and artifacts, earning it the nickname "museum without walls."</div>
+      </div>
+      <div class="dest-card card-green">
+        <div class="dest-emoji">⛩️</div>
+        <div class="dest-name">Busan</div>
+        <div class="dest-desc">Korea's second city dazzles with colorful hillside villages, stunning beaches, the magnificent Haedong Yonggungsa sea temple, and the freshest seafood in the country.</div>
+      </div>
+      <div class="dest-card card-amber">
+        <div class="dest-emoji">🍁</div>
+        <div class="dest-name">Seoraksan</div>
+        <div class="dest-desc">One of Korea's most breathtaking national parks, Seoraksan offers granite peaks, Buddhist temples, and spectacular autumn foliage rivaling anywhere in the world.</div>
+      </div>
+      <div class="dest-card card-plum">
+        <div class="dest-emoji">🎎</div>
+        <div class="dest-name">Jeonju</div>
+        <div class="dest-desc">The cultural heart of the Joseon dynasty, Jeonju Hanok Village preserves 800+ traditional Korean houses and is considered the birthplace of bibimbap.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section id="food">
+  <div class="container">
+    <div class="section-label">Cuisine</div>
+    <h2 class="section-title">The Art of<br><em>Korean</em> Food</h2>
+    <p style="max-width:600px; color:#5A5040; line-height:1.8; margin-bottom:16px;">Korean cuisine is a celebration of bold flavors, fermentation, and communal eating. Banchan — small side dishes — accompany every meal, and the table is meant to be shared. Fermented foods like kimchi are UNESCO-recognized cultural heritage.</p>
+    <div class="food-grid">
+      <div class="food-item">
+        <span class="food-emoji">🥘</span>
+        <div class="food-name">Kimchi Jjigae</div>
+        <div class="food-ko">김치찌개</div>
+        <div class="food-desc">A hearty, spicy fermented kimchi stew with tofu and pork — the ultimate Korean comfort food.</div>
+      </div>
+      <div class="food-item">
+        <span class="food-emoji">🍚</span>
+        <div class="food-name">Bibimbap</div>
+        <div class="food-ko">비빔밥</div>
+        <div class="food-desc">Warm rice topped with seasoned vegetables, a fried egg, and gochujang chili paste — mix it all together.</div>
+      </div>
+      <div class="food-item">
+        <span class="food-emoji">🥩</span>
+        <div class="food-name">Korean BBQ</div>
+        <div class="food-ko">고기구이</div>
+        <div class="food-desc">Marinated meats grilled at the table, wrapped in lettuce with garlic and sauce — a social dining experience.</div>
+      </div>
+      <div class="food-item">
+        <span class="food-emoji">🍜</span>
+        <div class="food-name">Japchae</div>
+        <div class="food-ko">잡채</div>
+        <div class="food-desc">Glass noodles stir-fried with vegetables, beef, and sesame oil — a beloved dish for celebrations.</div>
+      </div>
+      <div class="food-item">
+        <span class="food-emoji">🫙</span>
+        <div class="food-name">Kimchi</div>
+        <div class="food-ko">김치</div>
+        <div class="food-desc">Fermented napa cabbage with chili, garlic and ginger. A probiotic staple served at every Korean meal.</div>
+      </div>
+      <div class="food-item">
+        <span class="food-emoji">🍡</span>
+        <div class="food-name">Tteokbokki</div>
+        <div class="food-ko">떡볶이</div>
+        <div class="food-desc">Chewy rice cakes in a fiery, sweet-savory gochujang sauce — the quintessential Korean street snack.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 &nbsp;·&nbsp; <strong>대한민국</strong> &nbsp;·&nbsp; Republic of Korea &nbsp;·&nbsp; Land of the Morning Calm</p>
+</footer>
+
+</body>
+</html>
